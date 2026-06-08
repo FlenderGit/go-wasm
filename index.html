@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>Go WASM WebGL</title>
+
+        <script src="wasm_exec.js"></script>
+        <script>
+            const go = new Go();
+            WebAssembly.instantiateStreaming(
+                fetch("main.wasm"),
+                go.importObject,
+            ).then((result) => {
+                go.run(result.instance);
+            });
+        </script>
+    </head>
+    <body>
+        <canvas id="canvas"> </canvas>
+
+        <div id="instructions">
+            <div>Cliquez sur le canvas pour commencer</div>
+            <div style="margin-top: 8px; font-size: 12px; opacity: 0.8">
+                <span class="key">ZQSD</span> Déplacer ·
+                <span class="key">Souris</span> Regarder ·
+                <span class="key">ESC</span> Quitter
+            </div>
+        </div>
+    </body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+        #instructions {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            pointer-events: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .key {
+            display: inline-block;
+            background: #333;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin: 0 2px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+    </style>
+</html>
